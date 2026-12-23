@@ -1,0 +1,45 @@
+# Windows 7 运行环境说明（v1.5 · Win7 兼容版）
+
+本程序使用 Python 3.8.10（最后一个官方支持 Windows 7 的版本线），
+全部运行依赖已随包附带，无需在目标机安装 Python，也无需联网。
+
+## 一、包内已自带的依赖
+
+- `runtime\pythonw.exe` / `python.exe`、`python38.dll`、`python3.dll`
+- `runtime\DLLs\`（含 `_tkinter.pyd` 等全部扩展模块）
+- `runtime\tcl\`（Tk 8.6 图形界面库）
+- `runtime\vcruntime140.dll`、`vcruntime140_1.dll`（VC++ 运行库）
+- `runtime\Lib\`（Python 标准库）
+
+启动入口：`双击启动_无黑框.vbs`（推荐，无黑框）或 `双击启动.bat`。
+
+## 二、唯一系统前提：Win7 SP1 + KB2533623
+
+Python 3.8 在 Windows 7 上需要系统更新 **KB2533623**（提供 UCRT 运行库 `ucrtbase.dll`）。
+这是 Windows 系统补丁，不能通过往程序文件夹里放 DLL 替代，但绝大多数已打补丁的 Win7 SP1 都具备。
+
+**检查方法**（在 Win7 上打开命令提示符执行）：
+
+```
+dir C:\Windows\System32\ucrtbase.dll
+```
+
+- 能看到该文件 → 已具备，直接双击启动即可。
+- 提示找不到 → 需在内网通过 WSUS / 补丁包安装 KB2533623 后运行。
+
+也可用下面命令查看已装补丁：
+
+```
+wmic qfe get HotFixID | find "KB2533623"
+```
+
+## 三、若出现安全软件拦截
+
+- 本版本不含自解压 exe，可直接把整个文件夹加入内网杀软白名单。
+- `runtime` 内的 Python 3.8 二进制为官方 python.org 发行版，未做第三方修改。
+
+## 四、数据说明
+
+程序全程离线，不联网、不上传。运行后会在所选目录生成结果文件，
+其中 `02_身份映射表_本地留存_勿外传` 含真实身份，请按内规本地留存、不得外发；
+交给他人/AI 时优先用 `01_给ai看的流水`（已去掉"来源文件"列）。
